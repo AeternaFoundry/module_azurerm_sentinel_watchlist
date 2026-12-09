@@ -8,5 +8,14 @@ resource "azurerm_sentinel_watchlist" "sentinel_watchlists" {
   default_duration           = each.value.default_duration
   description                = each.value.description
   labels                     = each.value.labels
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
